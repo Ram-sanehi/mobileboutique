@@ -1,65 +1,70 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+export const COLORS = {
+  // Brand colors
+  ivory: '#FAF9F6',          // Base background color
+  nearBlack: '#1F1B1A',      // Primary text and solid background
+  gold: '#C5A059',           // Premium accent color (logo, active tab, buttons)
+  champagne: '#F3EFE9',      // Light beige (cards, secondary actions)
+  mutedBrown: '#8E827B',     // Soft text color
+  rose: '#E2D1CC',           // Muted rose accent
+  border: '#E5DFD9',         // Thin separators
 
-import '@/global.css';
+  // Standard utility colors
+  white: '#FFFFFF',
+  black: '#000000',
+  error: '#AF3F3F',
+  success: '#3A7D44',
+  overlay: 'rgba(31, 27, 26, 0.4)',
+  transparent: 'transparent',
+};
 
-import { Platform } from 'react-native';
+export const FONTS = {
+  display: 'CormorantGaramond', // Custom serif font loaded at runtime
+  body: 'Inter',                 // Custom sans-serif font loaded at runtime
+};
 
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+export const SHADOWS = {
+  goldSoft: {
+    shadowColor: COLORS.gold,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    elevation: 2,
   },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+  darkSoft: {
+    shadowColor: COLORS.nearBlack,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 15,
+    elevation: 3,
   },
-} as const;
+  premiumHover: {
+    shadowColor: COLORS.gold,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.22,
+    shadowRadius: 20,
+    elevation: 5,
+  }
+};
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export const SPACING = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+};
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+export const LAYOUT = {
+  borderRadius: {
+    sm: 4,
+    md: 8,
+    lg: 12,
+    xl: 16,
   },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
-
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
-
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+  borderWidth: {
+    hairline: 0.5,
+    thin: 1,
+    medium: 2,
+  }
+};
